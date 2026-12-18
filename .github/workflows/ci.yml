@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Validate, Test & Build (.zip + .mcpb)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate plugin manifests and structure
+        run: npm run validate
+
+      - name: Run MCP server and webhook tests
+        run: npm test
+
+      - name: Build .zip and .mcpb packages
+        run: npm run build
+
+      - name: Inspect built archives
+        run: |
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+          echo "=== ZIP contents ==="
+          unzip -l dist/*-claude-plugin-*.zip
+          echo "=== MCPB contents ==="
+          unzip -l dist/*.mcpb
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zalo-bot-claude-plugin-artifacts
+          path: |
+            dist/*.zip
+            dist/*.mcpb
+            dist/SHA256SUMS.txt
+          retention-days: 30

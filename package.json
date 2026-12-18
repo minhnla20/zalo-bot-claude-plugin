@@ -1,0 +1,18 @@
+{
+  "name": "zalo-bot-claude-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standard Claude Plugin and MCPB Desktop Extension for Zalo Bot Platform (HTTP API, Webhook & Long Polling)",
+  "license": "MIT",
+  "author": "Nguyễn Lê Anh Minh (minhnla20)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/test-server.mjs",
+    "build": "node scripts/build.mjs",
+    "build:zip": "node scripts/build.mjs --zip-only",
+    "build:mcpb": "node scripts/build.mjs --mcpb-only"
+  }
+}

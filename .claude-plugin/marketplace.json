@@ -1,0 +1,30 @@
+{
+  "name": "zalo-bot-marketplace",
+  "owner": {
+    "name": "Nguyễn Lê Anh Minh (minhnla20)"
+  },
+  "metadata": {
+    "description": "Claude Plugin marketplace for Zalo Bot — send messages, manage webhooks, and interact with Zalo Bot Platform via MCP"
+  },
+  "plugins": [
+    {
+      "name": "zalo-bot",
+      "source": "./",
+      "description": "Integrate Claude with Zalo Bot Platform to send messages, photos, files, stickers, voice notes, manage webhooks, and receive updates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Nguyễn Lê Anh Minh (minhnla20)"
+      },
+      "homepage": "https://github.com/minhnla20/zalo-bot-claude-plugin",
+      "repository": "https://github.com/minhnla20/zalo-bot-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "zalo",
+        "zalo-bot",
+        "webhook",
+        "messaging",
+        "mcp"
+      ]
+    }
+  ]
+}

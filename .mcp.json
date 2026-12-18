@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "zalo-bot": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcpb/server/index.js"
+      ],
+      "env": {
+        "ZALO_BOT_TOKEN": "${ZALO_BOT_TOKEN}",
+        "ZALO_WEBHOOK_URL": "${ZALO_WEBHOOK_URL}",
+        "ZALO_WEBHOOK_SECRET_TOKEN": "${ZALO_WEBHOOK_SECRET_TOKEN}",
+        "ZALO_DEFAULT_CHAT_ID": "${ZALO_DEFAULT_CHAT_ID}",
+        "ZALO_API_BASE_URL": "${ZALO_API_BASE_URL}"
+      }
+    }
+  }
+}

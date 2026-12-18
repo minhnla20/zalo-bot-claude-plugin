@@ -1,0 +1,155 @@
+{
+  "manifest_version": "0.3",
+  "name": "zalo-bot",
+  "display_name": "Zalo Bot — Messaging & Webhook MCP",
+  "version": "1.0.0",
+  "description": "Connect Claude Desktop to Zalo Bot Platform to send messages/media, configure & test webhooks, and receive events.",
+  "long_description": "Zero-dependency local Node.js MCP server for Zalo Bot Platform (https://bot.zaloplatforms.com).\n\nConfigure your Zalo Bot Token directly in Extension Settings (stored securely via sensitive user_config), then use Claude to verify your bot, send text/rich messages, photos, files, voice notes, stickers, and typing indicators, manage webhooks (setWebhook, getWebhookInfo, testWebhook, deleteWebhook), poll updates (getUpdates), or run a local webhook listener with X-Bot-Api-Secret-Token verification.",
+  "author": {
+    "name": "Nguyễn Lê Anh Minh (minhnla20)",
+    "url": "https://github.com/minhnla20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minhnla20/zalo-bot-claude-plugin.git"
+  },
+  "homepage": "https://github.com/minhnla20/zalo-bot-claude-plugin",
+  "documentation": "https://bot.zaloplatforms.com/docs/webhook/",
+  "support": "https://github.com/minhnla20/zalo-bot-claude-plugin/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "zalo",
+    "zalo-bot",
+    "webhook",
+    "messaging",
+    "chatbot",
+    "mcp",
+    "mcpb"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "ZALO_BOT_TOKEN": "${user_config.bot_token}",
+        "ZALO_WEBHOOK_URL": "${user_config.webhook_url}",
+        "ZALO_WEBHOOK_SECRET_TOKEN": "${user_config.webhook_secret_token}",
+        "ZALO_DEFAULT_CHAT_ID": "${user_config.default_chat_id}",
+        "ZALO_API_BASE_URL": "${user_config.api_base_url}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "zalo_get_me",
+      "description": "Verify the configured Zalo Bot Token and return basic bot information (id, account_name, account_type, can_join_groups)."
+    },
+    {
+      "name": "zalo_get_updates",
+      "description": "Receive new updates via long polling (mutually exclusive with Webhook mode)."
+    },
+    {
+      "name": "zalo_set_webhook",
+      "description": "Configure a public HTTPS Webhook URL and secret_token (8-256 chars) for the Zalo Bot."
+    },
+    {
+      "name": "zalo_get_webhook_info",
+      "description": "Get the current Webhook URL configuration and last updated timestamp."
+    },
+    {
+      "name": "zalo_test_webhook",
+      "description": "Trigger an immediate connectivity test from Zalo to the currently configured Webhook URL."
+    },
+    {
+      "name": "zalo_delete_webhook",
+      "description": "Remove the current Webhook configuration (required before switching to getUpdates polling)."
+    },
+    {
+      "name": "zalo_send_message",
+      "description": "Send a text message (1-2000 chars) to a Zalo user or group, with optional markdown/html parse_mode or text_styles."
+    },
+    {
+      "name": "zalo_send_photo",
+      "description": "Send an image to a Zalo user or group via HTTPS URL or local file path upload, with optional caption."
+    },
+    {
+      "name": "zalo_send_sticker",
+      "description": "Send a Zalo sticker by sticker ID to a user or group."
+    },
+    {
+      "name": "zalo_send_voice",
+      "description": "Send an .aac voice message via HTTPS voice_url or local file path upload."
+    },
+    {
+      "name": "zalo_send_file",
+      "description": "Send a document/file via HTTPS file_url or local file path upload, with optional display file_name."
+    },
+    {
+      "name": "zalo_send_chat_action",
+      "description": "Display a temporary chat action indicator (typing or upload_photo) in a conversation."
+    },
+    {
+      "name": "zalo_start_webhook_listener",
+      "description": "Start a local HTTP server to receive Zalo Webhook POST events with X-Bot-Api-Secret-Token verification."
+    },
+    {
+      "name": "zalo_get_webhook_events",
+      "description": "Read buffered events received by the local Zalo Webhook listener."
+    },
+    {
+      "name": "zalo_stop_webhook_listener",
+      "description": "Stop the running local Zalo Webhook listener HTTP server."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "bot_token": {
+      "type": "string",
+      "title": "Zalo Bot Token",
+      "description": "HTTP API token from Zalo Bot Creator (https://zalo.me/s/botcreator/), formatted as <bot_id>:<secret>.",
+      "sensitive": true,
+      "required": true
+    },
+    "webhook_secret_token": {
+      "type": "string",
+      "title": "Webhook Secret Token",
+      "description": "Optional secret token (8-256 characters) used by setWebhook and verified via the X-Bot-Api-Secret-Token header.",
+      "sensitive": true,
+      "required": false
+    },
+    "webhook_url": {
+      "type": "string",
+      "title": "Default Webhook URL",
+      "description": "Optional public HTTPS Webhook URL (e.g. Cloudflare Tunnel, ngrok, or production domain) used as default for zalo_set_webhook.",
+      "required": false
+    },
+    "default_chat_id": {
+      "type": "string",
+      "title": "Default Chat ID",
+      "description": "Optional default Zalo user or group chat_id used when chat_id is omitted in send tools.",
+      "required": false
+    },
+    "api_base_url": {
+      "type": "string",
+      "title": "Zalo Bot API Base URL",
+      "description": "Base URL for Zalo Bot Platform API. Leave default unless using a proxy or custom endpoint.",
+      "default": "https://bot-api.zaloplatforms.com",
+      "required": false
+    }
+  }
+}
